@@ -18,17 +18,17 @@ void jogadarobo(char tab[][3], char escolhar, char escolhaj, int *jog) {
 
     return;
 }
-void jogadaplayer(char c, char tab[][3], char esc, int *jog) {
+int jogadaplayer(char c, char tab[][3], char esc, int *jog) {
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
             if (tab[i][j] == esc) {
                 tab[i][j] = c;
                 (*jog)++;
-                return;
+                return 0;
             }
         }
     }
-    return;
+    return 1;
 }
 int alguemganhou(char m[][3], char *fim) {
     for (int i = 0; i < 3; i++) {
@@ -83,6 +83,7 @@ int main() {
                 num++;
             }
         }
+        int v;
         int partida = 1;
         int jogadas = 0;
         int *j = &jogadas;
@@ -120,8 +121,13 @@ int main() {
             printatabuleiro(tabuleiro);
             getchar();
             scanf("%c", &casajogada);
-            jogadaplayer(escolhaj, tabuleiro, casajogada, j);
-
+            do{
+             v = jogadaplayer(escolhaj, tabuleiro, casajogada, j);
+             if(v){
+                getchar();
+                scanf("%c", &casajogada);
+             }
+            } while(v);
             alguemganhou(tabuleiro, pfim);
             if (fim == escolhaj) {
                 printf("VOCE VENCEU!\n");
